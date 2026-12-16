@@ -1,0 +1,14 @@
+# This starts a private local development DB, not a public database.
+services:
+  db:
+    image: postgres:17
+    environment:
+      POSTGRES_DB: bi_lab
+      POSTGRES_USER: bi_lab
+      POSTGRES_PASSWORD: ${BI_POSTGRES_PASSWORD:?Set BI_POSTGRES_PASSWORD before running compose}
+    ports:
+      - "127.0.0.1:55432:5432"
+    volumes:
+      - bi_data:/var/lib/postgresql/data
+volumes:
+  bi_data:
